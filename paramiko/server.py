@@ -421,7 +421,7 @@ class ServerInterface:
         The default implementation always returns ``False``.
 
         :param .Channel channel: the `.Channel` the request arrived on.
-        :param str command: the command to execute.
+        :param bytes command: the command to execute.
         :return:
             ``True`` if this channel is now hooked up to the stdin, stdout, and
             stderr of the executing command; ``False`` if the command will not
