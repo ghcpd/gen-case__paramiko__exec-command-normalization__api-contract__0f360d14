@@ -1,0 +1,1893 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `3cead24b-6f45-461a-8978-9f630509237d`  
+> - **Started:** 4/23/2026, 2:03:28 AM  
+> - **Duration:** 1m 48s  
+> - **Exported:** 4/23/2026, 2:05:16 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_6f8130d2.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task brief first so I can make the right change on the first pass.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_6f8130d2.txt.**
+
+/tmp/prompt_6f8130d2.txt
+
+<details>
+<summary>53 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: paramiko/paramiko
+7. - Local repo: /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo  (read & edit files here)
+8. - Docker container: bugbash-2bfd66f5  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Remote command execution broken after upgrading to latest version
+12. 
+13. Hi, I just upgraded paramiko to the latest version and now I'm getting errors whenever I try to run commands on remote hosts.
+14. 
+15. I have a pretty standard setup — connecting to various Linux servers via SSH and running maintenance commands. This has been working fine for months. After the upgrade, some commands fail immediately with a "Channel closed" error, and others throw some kind of encoding exception that crashes my script entirely.
+16. 
+17. The weird thing is that connecting and authenticating still works fine. I can even open interactive shells. It's specifically running commands remotely that breaks. My simple commands like `ls` or `date` just fail with the channel closing unexpectedly. And I have one script that sends some binary data as part of a command pipeline, and that one throws a completely different error about encoding — something about UTF-8 codec not being able to handle certain bytes.
+18. 
+19. I'm running Python 3.9 on Ubuntu. I tried on a different machine with Python 3.11 and same issue. I also tried connecting to different SSH servers (OpenSSH 8.9 and 9.2) and it happens with all of them, so I don't think it's a server-side issue.
+20. 
+21. My best guess is maybe something changed with how the library handles the data coming back from the SSH protocol? Or maybe a dependency update changed some encoding behavior? I noticed there were some changes around authentication and banners in the changelog — maybe something got accidentally broken in that area that affects the command channel?
+22. 
+23. This is a blocker for us since our entire deployment pipeline uses paramiko for remote execution. Any help would be really appreciated.
+24. 
+25. Thanks!
+26. 
+27. ## Setup (if needed)
+28. ```bash
+29. docker exec bugbash-2bfd66f5 bash -c "cd /repo && pip install -e ."
+30. ```
+31. 
+32. ## Testing
+33. Files are bind-mounted — edits in /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo are immediately visible
+34. in the container. No sync step is needed.
+35. ```bash
+36. docker exec bugbash-2bfd66f5 bash -c "cd /repo && python3 -m pytest tests/test_client.py::PasswordPassphraseTests::test_passphrase_kwarg_used_for_key_passphrase tests/test_client.py::PasswordPassphraseTests::test_password_kwarg_used_for_passphrase_when_no_passphrase_kwarg_given tests/test_client.py::PasswordPassphraseTests::test_password_kwarg_works_for_password_auth tests/test_client.py::SSHClientTest::test_auth_trickledown tests/test_client.py::SSHClientTest::test_certs_allowed_as_key_filename_values tests/test_client.py::SSHClientTest::test_certs_implicitly_loaded_alongside_key_filename_keys tests/test_client.py::SSHClientTest::test_client tests/test_client.py::SSHClientTest::test_client_ecdsa tests/test_client.py::SSHClientTest::test_client_ed25519 tests/test_client.py::SSHClientTest::test_client_rsa tests/test_client.py::SSHClientTest::test_multiple_key_files tests/test_client.py::SSHClientTest::test_newer_openssh_uses_rsa_sha2_for_certs_not_ssh_rsa tests/test_client.py::SSHClientTest::test_old_openssh_needs_ssh_rsa_for_certs_not_rsa_sha2 tests/test_client.py::SSHClientTest::test_update_environment tests/test_transport.py::ServiceRequestingTransportTest::test_channel_can_be_used_as_context_manager tests/test_transport.py::ServiceRequestingTransportTest::test_compression tests/test_transport.py::ServiceRequestingTransportTest::test_exec_command tests/test_transport.py::ServiceRequestingTransportTest::test_exit_status tests/test_transport.py::ServiceRequestingTransportTest::test_port_forwarding tests/test_transport.py::ServiceRequestingTransportTest::test_rekey_deadlock tests/test_transport.py::ServiceRequestingTransportTest::test_renegotiate tests/test_transport.py::ServiceRequestingTransportTest::test_reverse_port_forwarding tests/test_transport.py::ServiceRequestingTransportTest::test_x11 tests/test_transport.py::TransportTest::test_channel_can_be_used_as_context_manager tests/test_transport.py::TransportTest::test_compression tests/test_transport.py::TransportTest::test_exec_command tests/test_transport.py::TransportTest::test_exit_status tests/test_transport.py::TransportTest::test_port_forwarding tests/test_transport.py::TransportTest::test_rekey_deadlock tests/test_transport.py::TransportTest::test_renegotiate tests/test_transport.py::TransportTest::test_reverse_port_forwarding tests/test_transport.py::TransportTest::test_x11 -xvs"
+37. ```
+38. 
+39. ## Workflow
+40. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo.
+41.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+42. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+43. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo.
+44. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+45.    docker exec bugbash-2bfd66f5 bash -c "cd /repo && python3 -m pytest tests/test_client.py::PasswordPassphraseTests::test_passphrase_kwarg_used_for_key_passphrase tests/test_client.py::PasswordPassphraseTests::test_password_kwarg_used_for_passphrase_when_no_passphrase_kwarg_given tests/test_client.py::PasswordPassphraseTests::test_password_kwarg_works_for_password_auth tests/test_client.py::SSHClientTest::test_auth_trickledown tests/test_client.py::SSHClientTest::test_certs_allowed_as_key_filename_values tests/test_client.py::SSHClientTest::test_certs_implicitly_loaded_alongside_key_filename_keys tests/test_client.py::SSHClientTest::test_client tests/test_client.py::SSHClientTest::test_client_ecdsa tests/test_client.py::SSHClientTest::test_client_ed25519 tests/test_client.py::SSHClientTest::test_client_rsa tests/test_client.py::SSHClientTest::test_multiple_key_files tests/test_client.py::SSHClientTest::test_newer_openssh_uses_rsa_sha2_for_certs_not_ssh_rsa tests/test_client.py::SSHClientTest::test_old_openssh_needs_ssh_rsa_for_certs_not_rsa_sha2 tests/test_client.py::SSHClientTest::test_update_environment tests/test_transport.py::ServiceRequestingTransportTest::test_channel_can_be_used_as_context_manager tests/test_transport.py::ServiceRequestingTransportTest::test_compression tests/test_transport.py::ServiceRequestingTransportTest::test_exec_command tests/test_transport.py::ServiceRequestingTransportTest::test_exit_status tests/test_transport.py::ServiceRequestingTransportTest::test_port_forwarding tests/test_transport.py::ServiceRequestingTransportTest::test_rekey_deadlock tests/test_transport.py::ServiceRequestingTransportTest::test_renegotiate tests/test_transport.py::ServiceRequestingTransportTest::test_reverse_port_forwarding tests/test_transport.py::ServiceRequestingTransportTest::test_x11 tests/test_transport.py::TransportTest::test_channel_can_be_used_as_context_manager tests/test_transport.py::TransportTest::test_compression tests/test_transport.py::TransportTest::test_exec_command tests/test_transport.py::TransportTest::test_exit_status tests/test_transport.py::TransportTest::test_port_forwarding tests/test_transport.py::TransportTest::test_rekey_deadlock tests/test_transport.py::TransportTest::test_renegotiate tests/test_transport.py::TransportTest::test_reverse_port_forwarding tests/test_transport.py::TransportTest::test_x11 -xvs"
+46. 5. **Iterate** until all tests pass.
+47. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo && git diff` to output the final patch.
+48. 
+49. IMPORTANT:
+50. - Only modify files necessary to fix the bug.
+51. - Do NOT refactor or change unrelated code.
+52. - Ensure ALL existing tests still pass.
+53.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### 💬 Copilot
+
+I’ve got the bug brief; now I’m checking the current behavior while tracing the command-exec path in the library.
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `bash`
+
+**Run baseline targeted pytest set in container**
+
+$ docker exec bugbash-2bfd66f5 bash -c 'cd /repo && python3 -m pytest tests/test_client.py::PasswordPassphraseTests::test_passphrase_kwarg_used_for_key_passphrase tests/test_client.py::PasswordPassphraseTests::test_password_kwarg_used_for_passphrase_when_no_passphrase_kwarg_given tests/test_client.py::PasswordPassphraseTests::test_password_kwarg_works_for_password_auth tests/test_client.py::SSHClientTest::test_auth_trickledown tests/test_client.py::SSHClientTest::test_certs_allowed_as_key_filename_values tests/test_client.py::SSHClientTest::test_certs_implicitly_loaded_alongside_key_filename_keys tests/test_client.py::SSHClientTest::test_client tests/test_client.py::SSHClientTest::test_client_ecdsa tests/test_client.py::SSHClientTest::test_client_ed25519 tests/test_client.py::SSHClientTest::test_client_rsa tests/test_client.py::SSHClientTest::test_multiple_key_files tests/test_client.py::SSHClientTest::test_newer_openssh_uses_rsa_sha2_for_certs_not_ssh_rsa tests/test_client.py::SSHClientTest::test_old_openssh_needs_ssh_rsa_for_certs_not_rsa_sha2 tests/test_client.py::SSHClientTest::test_update_environment tests/test_transport.py::ServiceRequestingTransportTest::test_channel_can_be_used_as_context_manager tests/test_transport.py::ServiceRequestingTransportTest::test_compression tests/test_transport.py::ServiceRequestingTransportTest::test_exec_command tests/test_transport.py::ServiceRequestingTransportTest::test_exit_status tests/test_transport.py::ServiceRequestingTransportTest::test_port_forwarding tests/test_transport.py::ServiceRequestingTransportTest::test_rekey_deadlock tests/test_transport.py::ServiceRequestingTransportTest::test_renegotiate tests/test_transport.py::ServiceRequestingTransportTest::test_reverse_port_forwarding tests/test_transport.py::ServiceRequestingTransportTest::test_x11 tests/test_transport.py::TransportTest::test_channel_can_be_used_as_context_manager tests/test_transport.py::TransportTest::test_compression tests/test_transport.py::TransportTest::test_exec_command tests/test_transport.py::TransportTest::test_exit_status tests/test_transport.py::TransportTest::test_port_forwarding tests/test_transport.py::TransportTest::test_rekey_deadlock tests/test_transport.py::TransportTest::test_renegotiate tests/test_transport.py::TransportTest::test_reverse_port_forwarding tests/test_transport.py::TransportTest::test_x11 -xvs'
+
+<details>
+<summary>13 lines</summary>
+
+```
+Output too large to read at once (21.0 KB). Saved to: /tmp/copilot-tool-output-1776909832452-k086hj.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-8.4.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pytest.ini
+plugins: xdist-3.8.0, relaxed-2.0.2
+collecting ... [1979.1021347045898]	DEBUG:paramiko.transport:starting thread (client mode): 0x24e3c9d0
+[1984.832525253296]	DEBUG:paramiko.transport:Local version/idstring: SSH-2.0-paramiko_4.0.0
+[1985.4772090911865]	DEBUG:paramiko.tran
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def exec_command|exec_command\\(",
+  "path": "/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 100
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:231:    def exec_command(self, command):
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/agent.py:370:        session.exec_command("git clone https://my.git.repository/")
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/client.py:56:        stdin, stdout, stderr = client.exec_command('ls -l')
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/client.py:518:    def exec_command(
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/client.py:564:        chan.exec_command(command)
+```
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "utf-8|encode\\(|decode\\(",
+  "path": "/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>33 lines</summary>
+
+```
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/file.py:382:            # Accept text and encode as utf-8 for compatibility only.
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/file.py:383:            data = data.encode("utf-8")
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_attr.py:239:        return str(self).encode()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/pkey.py:637:                        cipher.decode("utf-8")
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/pkey.py:781:            ).decode()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/hostkeys.py:356:            # `base64.b64decode(str-from-file)` here?
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/message.py:182:        ``utf-8``.
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ecdsakey.py:227:        m.add_string(self._sigencode(r, s))
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ecdsakey.py:234:        sigR, sigS = self._sigdecode(sig)
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ecdsakey.py:329:    def _sigencode(self, r, s):
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ecdsakey.py:335:    def _sigdecode(self, sig):
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ssh_gss.py:178:        krb5_OID = encoder.encode(ObjectIdentifier(self._krb5_mech))
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ssh_gss.py:193:        mech, __ = decoder.decode(desired_mech)
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ssh_gss.py:230:        mic += username.encode()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ssh_gss.py:232:        mic += service.encode()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ssh_gss.py:234:        mic += auth_method.encode()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ssh_gss.py:298:            mech, __ = decoder.decode(desired_mech)
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ssh_gss.py:476:            mech, __ = decoder.decode(desired_mech)
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ssh_gss.py:644:            mech, __ = decoder.decode(desired_mech)
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ed25519key.py:156:                signing_key.verify_key.encode()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ed25519key.py:176:        m.add_string(v.encode())
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/auth_handler.py:600:                password = password.decode("UTF-8")
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/auth_handler.py:602:                # some clients/servers expect non-utf-8 passwords!
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/auth_handler.py:612:                    newpassword = newpassword.decode("UTF-8", "replace")
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/rsakey.py:107:        return self.asbytes().decode("utf8", errors="ignore")
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ber.py:47:    def decode(self):
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ber.py:117:    def encode(self, x):
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ber.py:138:            ber.encode(item)
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_client.py:79:        return s.encode("ascii")
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_client.py:82:            return s.decode("utf-8")
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/util.py:323:        return s.encode(encoding)
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/util.py:332:        return s.decode(encoding)
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/config.py:449:            "%C": sha1(tohash.encode()).hexdigest(),
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### 💬 Copilot
+
+The targeted test set already reproduces the regression, so I’m narrowing in on the command request path and the string/bytes conversion around SSH messages.
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776909832452-k086hj.txt.**
+
+/tmp/copilot-tool-output-1776909832452-k086hj.txt (lines 1-220)
+
+<details>
+<summary>210 lines</summary>
+
+```
+1. ============================= test session starts ==============================
+2. platform linux -- Python 3.9.25, pytest-8.4.2, pluggy-1.6.0 -- /usr/local/bin/python3
+3. cachedir: .pytest_cache
+4. rootdir: /repo
+5. configfile: pytest.ini
+6. plugins: xdist-3.8.0, relaxed-2.0.2
+7. collecting ... [1979.1021347045898]	DEBUG:paramiko.transport:starting thread (client mode): 0x24e3c9d0
+8. [1984.832525253296]	DEBUG:paramiko.transport:Local version/idstring: SSH-2.0-paramiko_4.0.0
+9. [1985.4772090911865]	DEBUG:paramiko.transport:starting thread (server mode): 0x25166040
+10. [1985.63814163208]	DEBUG:paramiko.transport:Local version/idstring: SSH-2.0-paramiko_4.0.0
+11. [1985.7492446899414]	DEBUG:paramiko.transport:Remote version/idstring: SSH-2.0-paramiko_4.0.0
+12. [1985.8462810516357]	INFO:paramiko.transport:Connected (version 2.0, client paramiko_4.0.0)
+13. [1986.0751628875732]	DEBUG:paramiko.transport:Remote version/idstring: SSH-2.0-paramiko_4.0.0
+14. [1986.1938953399658]	INFO:paramiko.transport:Connected (version 2.0, client paramiko_4.0.0)
+15. [1986.8483543395996]	DEBUG:paramiko.transport:=== Key exchange possibilities ===
+16. [1986.950397491455]	DEBUG:paramiko.transport:kex algos: curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521, diffie-hellman-group16-sha512, diffie-hellman-group-exchange-sha256, diffie-hellman-group14-sha256, diffie-hellman-group-exchange-sha1, diffie-hellman-group14-sha1, diffie-hellman-group1-sha1, kex-strict-s-v00@openssh.com
+17. [1987.0502948760986]	DEBUG:paramiko.transport:server key: ecdsa-sha2-nistp256, rsa-sha2-512, rsa-sha2-256, ssh-rsa
+18. [1987.1208667755127]	DEBUG:paramiko.transport:client encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+19. [1987.213134765625]	DEBUG:paramiko.transport:server encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+20. [1987.2856140136719]	DEBUG:paramiko.transport:client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+21. [1987.3731136322021]	DEBUG:paramiko.transport:server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+22. [1987.4584674835205]	DEBUG:paramiko.transport:client compress: none
+23. [1987.5316619873047]	DEBUG:paramiko.transport:server compress: none
+24. [1987.6117706298828]	DEBUG:paramiko.transport:client lang: <none>
+25. [1987.6961708068848]	DEBUG:paramiko.transport:server lang: <none>
+26. [1987.7958297729492]	DEBUG:paramiko.transport:kex follows: False
+27. [1987.8690242767334]	DEBUG:paramiko.transport:=== Key exchange agreements ===
+28. [1987.952470779419]	DEBUG:paramiko.transport:Strict kex mode: True
+29. [1988.0366325378418]	DEBUG:paramiko.transport:Kex: curve25519-sha256@libssh.org
+30. [1988.1236553192139]	DEBUG:paramiko.transport:HostKey: ssh-rsa
+31. [1988.2087707519531]	DEBUG:paramiko.transport:Cipher: aes128-ctr
+32. [1988.2922172546387]	DEBUG:paramiko.transport:MAC: hmac-sha2-256
+33. [1988.3713722229004]	DEBUG:paramiko.transport:Compression: none
+34. [1988.4414672851562]	DEBUG:paramiko.transport:=== End of kex handshake ===
+35. [1988.8191223144531]	DEBUG:paramiko.transport:=== Key exchange possibilities ===
+36. [1988.9130592346191]	DEBUG:paramiko.transport:kex algos: curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521, diffie-hellman-group16-sha512, diffie-hellman-group-exchange-sha256, diffie-hellman-group14-sha256, diffie-hellman-group-exchange-sha1, diffie-hellman-group14-sha1, diffie-hellman-group1-sha1, ext-info-c, kex-strict-c-v00@openssh.com
+37. [1989.0992641448975]	DEBUG:paramiko.transport:server key: ssh-rsa, ssh-ed25519, ecdsa-sha2-nistp256, ecdsa-sha2-nistp384, ecdsa-sha2-nistp521, rsa-sha2-512, rsa-sha2-256, ssh-rsa-cert-v01@openssh.com, ssh-ed25519-cert-v01@openssh.com, ecdsa-sha2-nistp256-cert-v01@openssh.com, ecdsa-sha2-nistp384-cert-v01@openssh.com, ecdsa-sha2-nistp521-cert-v01@openssh.com, rsa-sha2-512-cert-v01@openssh.com, rsa-sha2-256-cert-v01@openssh.com
+38. [1989.1822338104248]	DEBUG:paramiko.transport:client encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+39. [1989.2578125]	DEBUG:paramiko.transport:server encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+40. [1989.3314838409424]	DEBUG:paramiko.transport:client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+41. [1989.4013404846191]	DEBUG:paramiko.transport:server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+42. [1989.4788265228271]	DEBUG:paramiko.transport:client compress: none
+43. [1989.5579814910889]	DEBUG:paramiko.transport:server compress: none
+44. [1989.6304607391357]	DEBUG:paramiko.transport:client lang: <none>
+45. [1989.7067546844482]	DEBUG:paramiko.transport:server lang: <none>
+46. [1989.7959232330322]	DEBUG:paramiko.transport:kex follows: False
+47. [1989.868402481079]	DEBUG:paramiko.transport:=== Key exchange agreements ===
+48. [1989.9518489837646]	DEBUG:paramiko.transport:Strict kex mode: True
+49. [1990.0503158569336]	DEBUG:paramiko.transport:Kex: curve25519-sha256@libssh.org
+50. [1990.1454448699951]	DEBUG:paramiko.transport:HostKey: ssh-rsa
+51. [1990.243673324585]	DEBUG:paramiko.transport:Cipher: aes128-ctr
+52. [1990.3383255004883]	DEBUG:paramiko.transport:MAC: hmac-sha2-256
+53. [1990.424633026123]	DEBUG:paramiko.transport:Compression: none
+54. [1990.5002117156982]	DEBUG:paramiko.transport:=== End of kex handshake ===
+55. [2027.801752090454]	DEBUG:paramiko.transport:Resetting outbound seqno after NEWKEYS due to strict mode
+56. [2027.9321670532227]	DEBUG:paramiko.transport:kex engine KexCurve25519 specified hash_algo <built-in function openssl_sha256>
+57. [2028.9604663848877]	DEBUG:paramiko.transport:Resetting outbound seqno after NEWKEYS due to strict mode
+58. [2029.0896892547607]	DEBUG:paramiko.transport:kex engine KexCurve25519 specified hash_algo <built-in function openssl_sha256>
+59. [2029.346227645874]	DEBUG:paramiko.transport:Switch to new keys ...
+60. [2029.538869857788]	DEBUG:paramiko.transport:Resetting inbound seqno after NEWKEYS due to strict mode
+61. [2029.8075675964355]	DEBUG:paramiko.transport:Switch to new keys ...
+62. [2030.0395488739014]	DEBUG:paramiko.transport:Resetting inbound seqno after NEWKEYS due to strict mode
+63. [2035.7601642608643]	DEBUG:paramiko.transport:Trying discovered key b'60733844cb5186657fdedaa22b5a57d5' in /repo/tests/test_rsa_password.key
+64. [2036.3943576812744]	DEBUG:paramiko.transport:Got EXT_INFO: {'server-sig-algs': b'ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa'}
+65. [2077.2523880004883]	DEBUG:paramiko.transport:userauth is OK
+66. [2077.5535106658936]	DEBUG:paramiko.transport:Finalizing pubkey algorithm for key of type 'ssh-rsa'
+67. [2077.854871749878]	DEBUG:paramiko.transport:Our pubkey algorithm list: ['rsa-sha2-512', 'rsa-sha2-256', 'ssh-rsa']
+68. [2077.9271125793457]	DEBUG:paramiko.transport:Server-side algorithm list: ['ssh-ed25519', 'ecdsa-sha2-nistp256', 'ecdsa-sha2-nistp384', 'ecdsa-sha2-nistp521', 'rsa-sha2-512', 'rsa-sha2-256', 'ssh-rsa']
+69. [2077.9874324798584]	DEBUG:paramiko.transport:Agreed upon 'rsa-sha2-512' pubkey algorithm
+70. [2078.7668228149414]	DEBUG:paramiko.transport:Auth request (type=publickey) service=ssh-connection, username=slowdive
+71. [2079.1215896606445]	INFO:paramiko.transport:Auth granted (publickey).
+72. [2079.409599304199]	INFO:paramiko.transport:Authentication (publickey) successful!
+73. [2079.796314239502]	DEBUG:paramiko.transport:[chan 0] Max packet in: 32768 bytes
+74. [2080.1260471343994]	DEBUG:paramiko.transport:[chan 0] Max packet in: 32768 bytes
+75. [2080.2063941955566]	DEBUG:paramiko.transport:[chan 0] Max packet out: 32768 bytes
+76. [2080.3465843200684]	DEBUG:paramiko.transport:Secsh channel 0 (session) opened.
+77. [2080.6050300598145]	DEBUG:paramiko.transport:[chan 0] Max packet out: 32768 bytes
+78. [2080.709457397461]	DEBUG:paramiko.transport:Secsh channel 0 opened.
+79. [2081.23779296875]	DEBUG:paramiko.transport:[chan 0] EOF sent (0)
+80. [2081.498622894287]	DEBUG:paramiko.transport:Dropping user packet because connection is dead.
+81. [2081.7573070526123]	DEBUG:paramiko.transport:[chan 0] EOF received (0)
+82. [2081.876754760742]	DEBUG:paramiko.transport:EOF in transport thread
+83. collected 32 items
+84. 
+85. PasswordPassphraseTests
+86. 
+87.     passphrase kwarg used for key passphrase
+88. 
+89. =================================== FAILURES ===================================
+90. ____ PasswordPassphraseTests.test_passphrase_kwarg_used_for_key_passphrase _____
+91. 
+92. self = <tests.test_client.PasswordPassphraseTests testMethod=test_passphrase_kwarg_used_for_key_passphrase>
+93. 
+94.     @requires_sha1_signing
+95.     def test_passphrase_kwarg_used_for_key_passphrase(self):
+96.         # Straightforward again, with new passphrase kwarg.
+97. >       self._test_connection(
+98.             key_filename=_support("test_rsa_password.key"),
+99.             passphrase="television",
+100.         )
+101. 
+102. tests/test_client.py:812: 
+103. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+104. tests/test_client.py:219: in _test_connection
+105.     stdin, stdout, stderr = self.tc.exec_command("yes")
+106. paramiko/client.py:564: in exec_command
+107.     chan.exec_command(command)
+108. paramiko/channel.py:70: in _check
+109.     return func(self, *args, **kwds)
+110. paramiko/channel.py:255: in exec_command
+111.     self._wait_for_event()
+112. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+113. 
+114. self = <paramiko.Channel 0 (closed) -> <paramiko.Transport at 0x24e3c9d0 (unconnected)>>
+115. 
+116.     def _wait_for_event(self):
+117.         self.event.wait()
+118.         assert self.event.is_set()
+119.         if self.event_ready:
+120.             return
+121.         e = self.transport.get_exception()
+122.         if e is None:
+123.             e = SSHException("Channel closed.")
+124. >       raise e
+125. E       paramiko.ssh_exception.SSHException: Channel closed.
+126. 
+127. paramiko/channel.py:1224: SSHException
+128. ------------------------------ Captured log call -------------------------------
+129. DEBUG    paramiko.transport:transport.py:1938 starting thread (client mode): 0x24e3c9d0
+130. DEBUG    paramiko.transport:transport.py:1938 Local version/idstring: SSH-2.0-paramiko_4.0.0
+131. DEBUG    paramiko.transport:transport.py:1938 starting thread (server mode): 0x25166040
+132. DEBUG    paramiko.transport:transport.py:1938 Local version/idstring: SSH-2.0-paramiko_4.0.0
+133. DEBUG    paramiko.transport:transport.py:1938 Remote version/idstring: SSH-2.0-paramiko_4.0.0
+134. INFO     paramiko.transport:transport.py:1938 Connected (version 2.0, client paramiko_4.0.0)
+135. DEBUG    paramiko.transport:transport.py:1938 Remote version/idstring: SSH-2.0-paramiko_4.0.0
+136. INFO     paramiko.transport:transport.py:1938 Connected (version 2.0, client paramiko_4.0.0)
+137. DEBUG    paramiko.transport:transport.py:1938 === Key exchange possibilities ===
+138. DEBUG    paramiko.transport:transport.py:1938 kex algos: curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521, diffie-hellman-group16-sha512, diffie-hellman-group-exchange-sha256, diffie-hellman-group14-sha256, diffie-hellman-group-exchange-sha1, diffie-hellman-group14-sha1, diffie-hellman-group1-sha1, kex-strict-s-v00@openssh.com
+139. DEBUG    paramiko.transport:transport.py:1938 server key: ecdsa-sha2-nistp256, rsa-sha2-512, rsa-sha2-256, ssh-rsa
+140. DEBUG    paramiko.transport:transport.py:1938 client encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+141. DEBUG    paramiko.transport:transport.py:1938 server encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+142. DEBUG    paramiko.transport:transport.py:1938 client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+143. DEBUG    paramiko.transport:transport.py:1938 server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+144. DEBUG    paramiko.transport:transport.py:1938 client compress: none
+145. DEBUG    paramiko.transport:transport.py:1938 server compress: none
+146. DEBUG    paramiko.transport:transport.py:1938 client lang: <none>
+147. DEBUG    paramiko.transport:transport.py:1938 server lang: <none>
+148. DEBUG    paramiko.transport:transport.py:1938 kex follows: False
+149. DEBUG    paramiko.transport:transport.py:1938 === Key exchange agreements ===
+150. DEBUG    paramiko.transport:transport.py:1938 Strict kex mode: True
+151. DEBUG    paramiko.transport:transport.py:1938 Kex: curve25519-sha256@libssh.org
+152. DEBUG    paramiko.transport:transport.py:1938 HostKey: ssh-rsa
+153. DEBUG    paramiko.transport:transport.py:1938 Cipher: aes128-ctr
+154. DEBUG    paramiko.transport:transport.py:1938 MAC: hmac-sha2-256
+155. DEBUG    paramiko.transport:transport.py:1938 Compression: none
+156. DEBUG    paramiko.transport:transport.py:1938 === End of kex handshake ===
+157. DEBUG    paramiko.transport:transport.py:1938 === Key exchange possibilities ===
+158. DEBUG    paramiko.transport:transport.py:1938 kex algos: curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521, diffie-hellman-group16-sha512, diffie-hellman-group-exchange-sha256, diffie-hellman-group14-sha256, diffie-hellman-group-exchange-sha1, diffie-hellman-group14-sha1, diffie-hellman-group1-sha1, ext-info-c, kex-strict-c-v00@openssh.com
+159. DEBUG    paramiko.transport:transport.py:1938 server key: ssh-rsa, ssh-ed25519, ecdsa-sha2-nistp256, ecdsa-sha2-nistp384, ecdsa-sha2-nistp521, rsa-sha2-512, rsa-sha2-256, ssh-rsa-cert-v01@openssh.com, ssh-ed25519-cert-v01@openssh.com, ecdsa-sha2-nistp256-cert-v01@openssh.com, ecdsa-sha2-nistp384-cert-v01@openssh.com, ecdsa-sha2-nistp521-cert-v01@openssh.com, rsa-sha2-512-cert-v01@openssh.com, rsa-sha2-256-cert-v01@openssh.com
+160. DEBUG    paramiko.transport:transport.py:1938 client encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+161. DEBUG    paramiko.transport:transport.py:1938 server encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+162. DEBUG    paramiko.transport:transport.py:1938 client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+163. DEBUG    paramiko.transport:transport.py:1938 server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+164. DEBUG    paramiko.transport:transport.py:1938 client compress: none
+165. DEBUG    paramiko.transport:transport.py:1938 server compress: none
+166. DEBUG    paramiko.transport:transport.py:1938 client lang: <none>
+167. DEBUG    paramiko.transport:transport.py:1938 server lang: <none>
+168. DEBUG    paramiko.transport:transport.py:1938 kex follows: False
+169. DEBUG    paramiko.transport:transport.py:1938 === Key exchange agreements ===
+170. DEBUG    paramiko.transport:transport.py:1938 Strict kex mode: True
+171. DEBUG    paramiko.transport:transport.py:1938 Kex: curve25519-sha256@libssh.org
+172. DEBUG    paramiko.transport:transport.py:1938 HostKey: ssh-rsa
+173. DEBUG    paramiko.transport:transport.py:1938 Cipher: aes128-ctr
+174. DEBUG    paramiko.transport:transport.py:1938 MAC: hmac-sha2-256
+175. DEBUG    paramiko.transport:transport.py:1938 Compression: none
+176. DEBUG    paramiko.transport:transport.py:1938 === End of kex handshake ===
+177. DEBUG    paramiko.transport:transport.py:1938 Resetting outbound seqno after NEWKEYS due to strict mode
+178. DEBUG    paramiko.transport:transport.py:1938 kex engine KexCurve25519 specified hash_algo <built-in function openssl_sha256>
+179. DEBUG    paramiko.transport:transport.py:1938 Resetting outbound seqno after NEWKEYS due to strict mode
+180. DEBUG    paramiko.transport:transport.py:1938 kex engine KexCurve25519 specified hash_algo <built-in function openssl_sha256>
+181. DEBUG    paramiko.transport:transport.py:1938 Switch to new keys ...
+182. DEBUG    paramiko.transport:transport.py:1938 Resetting inbound seqno after NEWKEYS due to strict mode
+183. DEBUG    paramiko.transport:transport.py:1938 Switch to new keys ...
+184. DEBUG    paramiko.transport:transport.py:1938 Resetting inbound seqno after NEWKEYS due to strict mode
+185. DEBUG    paramiko.transport:transport.py:1938 Trying discovered key b'60733844cb5186657fdedaa22b5a57d5' in /repo/tests/test_rsa_password.key
+186. DEBUG    paramiko.transport:transport.py:1938 Got EXT_INFO: {'server-sig-algs': b'ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa'}
+187. DEBUG    paramiko.transport:transport.py:1938 userauth is OK
+188. DEBUG    paramiko.transport:transport.py:1938 Finalizing pubkey algorithm for key of type 'ssh-rsa'
+189. DEBUG    paramiko.transport:transport.py:1938 Our pubkey algorithm list: ['rsa-sha2-512', 'rsa-sha2-256', 'ssh-rsa']
+190. DEBUG    paramiko.transport:transport.py:1938 Server-side algorithm list: ['ssh-ed25519', 'ecdsa-sha2-nistp256', 'ecdsa-sha2-nistp384', 'ecdsa-sha2-nistp521', 'rsa-sha2-512', 'rsa-sha2-256', 'ssh-rsa']
+191. DEBUG    paramiko.transport:transport.py:1938 Agreed upon 'rsa-sha2-512' pubkey algorithm
+192. DEBUG    paramiko.transport:transport.py:1938 Auth request (type=publickey) service=ssh-connection, username=slowdive
+193. INFO     paramiko.transport:transport.py:1938 Auth granted (publickey).
+194. INFO     paramiko.transport:transport.py:1938 Authentication (publickey) successful!
+195. DEBUG    paramiko.transport:channel.py:1210 [chan 0] Max packet in: 32768 bytes
+196. DEBUG    paramiko.transport:channel.py:1210 [chan 0] Max packet in: 32768 bytes
+197. DEBUG    paramiko.transport:channel.py:1210 [chan 0] Max packet out: 32768 bytes
+198. DEBUG    paramiko.transport:transport.py:1938 Secsh channel 0 (session) opened.
+199. DEBUG    paramiko.transport:channel.py:1210 [chan 0] Max packet out: 32768 bytes
+200. DEBUG    paramiko.transport:transport.py:1938 Secsh channel 0 opened.
+201. DEBUG    paramiko.transport:channel.py:1210 [chan 0] EOF sent (0)
+202. DEBUG    paramiko.transport:transport.py:1938 Dropping user packet because connection is dead.
+203. DEBUG    paramiko.transport:channel.py:1210 [chan 0] EOF received (0)
+204. DEBUG    paramiko.transport:transport.py:1938 EOF in transport thread
+205. =========================== short test summary info ============================
+206. FAILED tests/test_client.py::PasswordPassphraseTests::test_passphrase_kwarg_used_for_key_passphrase
+207. !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+208. ============================== 1 failed in 0.31s ===============================
+209. ___BEGIN___COMMAND_DONE_MARKER___1
+210.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py.**
+
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py (lines 200-320)
+
+<details>
+<summary>121 lines</summary>
+
+```
+200.         self.transport._send_user_message(m)
+201.         self._wait_for_event()
+202. 
+203.     @open_only
+204.     def invoke_shell(self):
+205.         """
+206.         Request an interactive shell session on this channel.  If the server
+207.         allows it, the channel will then be directly connected to the stdin,
+208.         stdout, and stderr of the shell.
+209. 
+210.         Normally you would call `get_pty` before this, in which case the
+211.         shell will operate through the pty, and the channel will be connected
+212.         to the stdin and stdout of the pty.
+213. 
+214.         When the shell exits, the channel will be closed and can't be reused.
+215.         You must open a new channel if you wish to open another shell.
+216. 
+217.         :raises:
+218.             `.SSHException` -- if the request was rejected or the channel was
+219.             closed
+220.         """
+221.         m = Message()
+222.         m.add_byte(cMSG_CHANNEL_REQUEST)
+223.         m.add_int(self.remote_chanid)
+224.         m.add_string("shell")
+225.         m.add_boolean(True)
+226.         self._event_pending()
+227.         self.transport._send_user_message(m)
+228.         self._wait_for_event()
+229. 
+230.     @open_only
+231.     def exec_command(self, command):
+232.         """
+233.         Execute a command on the server.  If the server allows it, the channel
+234.         will then be directly connected to the stdin, stdout, and stderr of
+235.         the command being executed.
+236. 
+237.         When the command finishes executing, the channel will be closed and
+238.         can't be reused.  You must open a new channel if you wish to execute
+239.         another command.
+240. 
+241.         :param str command: a shell command to execute.
+242. 
+243.         :raises:
+244.             `.SSHException` -- if the request was rejected or the channel was
+245.             closed
+246.         """
+247.         m = Message()
+248.         m.add_byte(cMSG_CHANNEL_REQUEST)
+249.         m.add_int(self.remote_chanid)
+250.         m.add_string("exec")
+251.         m.add_boolean(True)
+252.         m.add_string(command)
+253.         self._event_pending()
+254.         self.transport._send_user_message(m)
+255.         self._wait_for_event()
+256. 
+257.     @open_only
+258.     def invoke_subsystem(self, subsystem):
+259.         """
+260.         Request a subsystem on the server (for example, ``sftp``).  If the
+261.         server allows it, the channel will then be directly connected to the
+262.         requested subsystem.
+263. 
+264.         When the subsystem finishes, the channel will be closed and can't be
+265.         reused.
+266. 
+267.         :param str subsystem: name of the subsystem being requested.
+268. 
+269.         :raises:
+270.             `.SSHException` -- if the request was rejected or the channel was
+271.             closed
+272.         """
+273.         m = Message()
+274.         m.add_byte(cMSG_CHANNEL_REQUEST)
+275.         m.add_int(self.remote_chanid)
+276.         m.add_string("subsystem")
+277.         m.add_boolean(True)
+278.         m.add_string(subsystem)
+279.         self._event_pending()
+280.         self.transport._send_user_message(m)
+281.         self._wait_for_event()
+282. 
+283.     @open_only
+284.     def resize_pty(self, width=80, height=24, width_pixels=0, height_pixels=0):
+285.         """
+286.         Resize the pseudo-terminal.  This can be used to change the width and
+287.         height of the terminal emulation created in a previous `get_pty` call.
+288. 
+289.         :param int width: new width (in characters) of the terminal screen
+290.         :param int height: new height (in characters) of the terminal screen
+291.         :param int width_pixels: new width (in pixels) of the terminal screen
+292.         :param int height_pixels: new height (in pixels) of the terminal screen
+293. 
+294.         :raises:
+295.             `.SSHException` -- if the request was rejected or the channel was
+296.             closed
+297.         """
+298.         m = Message()
+299.         m.add_byte(cMSG_CHANNEL_REQUEST)
+300.         m.add_int(self.remote_chanid)
+301.         m.add_string("window-change")
+302.         m.add_boolean(False)
+303.         m.add_int(width)
+304.         m.add_int(height)
+305.         m.add_int(width_pixels)
+306.         m.add_int(height_pixels)
+307.         self.transport._send_user_message(m)
+308. 
+309.     @open_only
+310.     def update_environment(self, environment):
+311.         """
+312.         Updates this channel's remote shell environment.
+313. 
+314.         .. note::
+315.             This operation is additive - i.e. the current environment is not
+316.             reset before the given environment variables are set.
+317. 
+318.         .. warning::
+319.             Servers may silently reject some environment variables; see the
+320.             warning in `set_environment_variable` for details.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/client.py.**
+
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/client.py (lines 500-590)
+
+<details>
+<summary>91 lines</summary>
+
+```
+500. 
+501.         This should be called anytime you are done using the client object.
+502. 
+503.         .. warning::
+504.             Paramiko registers garbage collection hooks that will try to
+505.             automatically close connections for you, but this is not presently
+506.             reliable. Failure to explicitly close your client after use may
+507.             lead to end-of-process hangs!
+508.         """
+509.         if self._transport is None:
+510.             return
+511.         self._transport.close()
+512.         self._transport = None
+513. 
+514.         if self._agent is not None:
+515.             self._agent.close()
+516.             self._agent = None
+517. 
+518.     def exec_command(
+519.         self,
+520.         command,
+521.         bufsize=-1,
+522.         timeout=None,
+523.         get_pty=False,
+524.         environment=None,
+525.     ):
+526.         """
+527.         Execute a command on the SSH server.  A new `.Channel` is opened and
+528.         the requested command is executed.  The command's input and output
+529.         streams are returned as Python ``file``-like objects representing
+530.         stdin, stdout, and stderr.
+531. 
+532.         :param str command: the command to execute
+533.         :param int bufsize:
+534.             interpreted the same way as by the built-in ``file()`` function in
+535.             Python
+536.         :param int timeout:
+537.             set command's channel timeout. See `.Channel.settimeout`
+538.         :param bool get_pty:
+539.             Request a pseudo-terminal from the server (default ``False``).
+540.             See `.Channel.get_pty`
+541.         :param dict environment:
+542.             a dict of shell environment variables, to be merged into the
+543.             default environment that the remote command executes within.
+544. 
+545.             .. warning::
+546.                 Servers may silently reject some environment variables; see the
+547.                 warning in `.Channel.set_environment_variable` for details.
+548. 
+549.         :return:
+550.             the stdin, stdout, and stderr of the executing command, as a
+551.             3-tuple
+552. 
+553.         :raises: `.SSHException` -- if the server fails to execute the command
+554. 
+555.         .. versionchanged:: 1.10
+556.             Added the ``get_pty`` kwarg.
+557.         """
+558.         chan = self._transport.open_session(timeout=timeout)
+559.         if get_pty:
+560.             chan.get_pty()
+561.         chan.settimeout(timeout)
+562.         if environment:
+563.             chan.update_environment(environment)
+564.         chan.exec_command(command)
+565.         stdin = chan.makefile_stdin("wb", bufsize)
+566.         stdout = chan.makefile("r", bufsize)
+567.         stderr = chan.makefile_stderr("r", bufsize)
+568.         return stdin, stdout, stderr
+569. 
+570.     def invoke_shell(
+571.         self,
+572.         term="vt100",
+573.         width=80,
+574.         height=24,
+575.         width_pixels=0,
+576.         height_pixels=0,
+577.         environment=None,
+578.     ):
+579.         """
+580.         Start an interactive shell session on the SSH server.  A new `.Channel`
+581.         is opened and connected to a pseudo-terminal using the requested
+582.         terminal type and size.
+583. 
+584.         :param str term:
+585.             the terminal type to emulate (for example, ``"vt100"``)
+586.         :param int width: the width (in characters) of the terminal window
+587.         :param int height: the height (in characters) of the terminal window
+588.         :param int width_pixels: the width (in pixels) of the terminal window
+589.         :param int height_pixels: the height (in pixels) of the terminal window
+590.         :param dict environment: the command's environment
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/message.py.**
+
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/message.py (lines 150-240)
+
+<details>
+<summary>91 lines</summary>
+
+```
+150.         """
+151.         Fetch a 64-bit int from the stream.
+152. 
+153.         :return: a 64-bit unsigned integer (`int`).
+154.         """
+155.         return struct.unpack(">Q", self.get_bytes(8))[0]
+156. 
+157.     def get_mpint(self):
+158.         """
+159.         Fetch a long int (mpint) from the stream.
+160. 
+161.         :return: an arbitrary-length integer (`int`).
+162.         """
+163.         return util.inflate_long(self.get_binary())
+164. 
+165.     # TODO 4.0: depending on where this is used internally or downstream, force
+166.     # users to specify get_binary instead and delete this.
+167.     def get_string(self):
+168.         """
+169.         Fetch a "string" from the stream.  This will actually be a `bytes`
+170.         object, and may contain unprintable characters.  (It's not unheard of
+171.         for a string to contain another byte-stream message.)
+172.         """
+173.         return self.get_bytes(self.get_int())
+174. 
+175.     # TODO 4.0: also consider having this take over the get_string name, and
+176.     # remove this name instead.
+177.     def get_text(self):
+178.         """
+179.         Fetch a Unicode string from the stream.
+180. 
+181.         This currently operates by attempting to encode the next "string" as
+182.         ``utf-8``.
+183.         """
+184.         return u(self.get_string())
+185. 
+186.     def get_binary(self):
+187.         """
+188.         Alias for `get_string` (obtains a bytestring).
+189.         """
+190.         return self.get_bytes(self.get_int())
+191. 
+192.     def get_list(self):
+193.         """
+194.         Fetch a list of `strings <str>` from the stream.
+195. 
+196.         These are trivially encoded as comma-separated values in a string.
+197.         """
+198.         return self.get_text().split(",")
+199. 
+200.     def add_bytes(self, b):
+201.         """
+202.         Write bytes to the stream, without any formatting.
+203. 
+204.         :param bytes b: bytes to add
+205.         """
+206.         self.packet.write(b)
+207.         return self
+208. 
+209.     def add_byte(self, b):
+210.         """
+211.         Write a single byte to the stream, without any formatting.
+212. 
+213.         :param bytes b: byte to add
+214.         """
+215.         self.packet.write(b)
+216.         return self
+217. 
+218.     def add_boolean(self, b):
+219.         """
+220.         Add a boolean value to the stream.
+221. 
+222.         :param bool b: boolean value to add
+223.         """
+224.         if b:
+225.             self.packet.write(one_byte)
+226.         else:
+227.             self.packet.write(zero_byte)
+228.         return self
+229. 
+230.     def add_int(self, n):
+231.         """
+232.         Add an integer to the stream.
+233. 
+234.         :param int n: integer to add
+235.         """
+236.         self.packet.write(struct.pack(">I", n))
+237.         return self
+238. 
+239.     def add_adaptive_int(self, n):
+240.         """
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/util.py.**
+
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/util.py (lines 300-350)
+
+<details>
+<summary>38 lines</summary>
+
+```
+300.     try:
+301.         # Attempt to run through our version of b(), which does the Right Thing
+302.         # for unicode strings vs bytestrings, and raises TypeError if it's not
+303.         # one of those types.
+304.         return b(s)
+305.     except TypeError:
+306.         try:
+307.             # If it wasn't a string/byte/buffer-ish object, try calling an
+308.             # asbytes() method, which many of our internal classes implement.
+309.             return s.asbytes()
+310.         except AttributeError:
+311.             # Finally, just do nothing & assume this object is sufficiently
+312.             # byte-y or buffer-y that everything will work out (or that callers
+313.             # are capable of handling whatever it is.)
+314.             return s
+315. 
+316. 
+317. # TODO: clean this up / force callers to assume bytes OR unicode
+318. def b(s, encoding="utf8"):
+319.     """cast unicode or bytes to bytes"""
+320.     if isinstance(s, bytes):
+321.         return s
+322.     elif isinstance(s, str):
+323.         return s.encode(encoding)
+324.     else:
+325.         raise TypeError(f"Expected unicode or bytes, got {type(s)}")
+326. 
+327. 
+328. # TODO: clean this up / force callers to assume bytes OR unicode
+329. def u(s, encoding="utf8"):
+330.     """cast bytes or unicode to unicode"""
+331.     if isinstance(s, bytes):
+332.         return s.decode(encoding)
+333.     elif isinstance(s, str):
+334.         return s
+335.     else:
+336.         raise TypeError(f"Expected unicode or bytes, got {type(s)}")
+337.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/message.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def add_string|add_string\\(",
+  "path": "/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/message.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 40
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/message.py:247:            self.add_string(util.deflate_long(n))
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/message.py:268:        self.add_string(util.deflate_long(z))
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/message.py:273:    def add_string(self, s):
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/message.py:292:        self.add_string(",".join(l))
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/message.py:303:            return self.add_string(i)
+```
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "Message\\(\\).*add_string|add_string\\(command\\)|get_text\\(",
+  "path": "/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 100
+}
+```
+
+</details>
+
+<details>
+<summary>72 lines</summary>
+
+```
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/pkey.py:810:        type_ = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/pkey.py:924:        blob_type = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/pkey.py:941:        type_ = message.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/agent.py:92:                    comment=result.get_text(),
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/agent.py:443:        self.name = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/message.py:177:    def get_text(self):
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/message.py:198:        return self.get_text().split(",")
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ecdsakey.py:138:            key_type = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ecdsakey.py:156:            curvename = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ecdsakey.py:231:        if msg.get_text() != self.ecdsa_curve.key_format_identifier:
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ecdsakey.py:307:                curve_name = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ed25519key.py:86:        ciphername = message.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ed25519key.py:87:        kdfname = message.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ed25519key.py:113:            if pubkey.get_text() != self.name:
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ed25519key.py:146:            if message.get_text() != self.name:
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/ed25519key.py:204:        if msg.get_text() != self.name:
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_server.py:379:            path = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_server.py:429:            path = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_server.py:432:            oldpath = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_server.py:433:            newpath = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_server.py:438:            path = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_server.py:442:            path = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_server.py:445:            path = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_server.py:458:            path = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_server.py:465:            path = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_server.py:484:            path = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_server.py:499:            path = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_server.py:510:            target_path = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_server.py:511:            path = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_server.py:516:            path = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_server.py:522:            tag = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_server.py:526:                oldpath = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_server.py:527:                newpath = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/transport.py:2127:            kind = message.get_text()  # noqa
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/transport.py:2883:            name = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/transport.py:2922:        desc = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/transport.py:2926:        kind = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/transport.py:2936:            address = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/transport.py:2942:            address = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/transport.py:2998:        reason_str = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/transport.py:2999:        m.get_text()  # ignored language
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/transport.py:3020:        kind = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/transport.py:3036:            origin_addr = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/transport.py:3050:            server_addr = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/transport.py:3052:            origin_addr = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/transport.py:3080:                dest_addr = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/transport.py:3082:                origin_addr = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/transport.py:3318:        service = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/auth_handler.py:267:        service = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/auth_handler.py:385:        service = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/auth_handler.py:569:        username = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/auth_handler.py:570:        service = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/auth_handler.py:571:        method = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/auth_handler.py:625:            algorithm = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/auth_handler.py:782:        title = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/auth_handler.py:783:        instructions = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/auth_handler.py:788:            prompt_list.append((m.get_text(), m.get_boolean()))
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/auth_handler.py:806:            responses.append(m.get_text())
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/rsakey.py:139:        sig_algorithm = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_file.py:413:        msg.get_text()  # ext
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_file.py:414:        msg.get_text()  # alg
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:252:        m.add_string(command)
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1072:        key = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1109:            cmd = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1115:            name = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1133:            auth_proto = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_client.py:254:                filename = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_client.py:255:                longname = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_client.py:311:                        filename = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_client.py:312:                        longname = msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_client.py:638:        return msg.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/sftp_client.py:931:        text = msg.get_text()
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/message.py.**
+
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/message.py (lines 240-315)
+
+<details>
+<summary>76 lines</summary>
+
+```
+240.         """
+241.         Add an integer to the stream.
+242. 
+243.         :param int n: integer to add
+244.         """
+245.         if n >= Message.big_int:
+246.             self.packet.write(max_byte)
+247.             self.add_string(util.deflate_long(n))
+248.         else:
+249.             self.packet.write(struct.pack(">I", n))
+250.         return self
+251. 
+252.     def add_int64(self, n):
+253.         """
+254.         Add a 64-bit int to the stream.
+255. 
+256.         :param int n: long int to add
+257.         """
+258.         self.packet.write(struct.pack(">Q", n))
+259.         return self
+260. 
+261.     def add_mpint(self, z):
+262.         """
+263.         Add a long int to the stream, encoded as an infinite-precision
+264.         integer.  This method only works on positive numbers.
+265. 
+266.         :param int z: long int to add
+267.         """
+268.         self.add_string(util.deflate_long(z))
+269.         return self
+270. 
+271.     # TODO: see the TODO for get_string/get_text/et al, this should change
+272.     # to match.
+273.     def add_string(self, s):
+274.         """
+275.         Add a bytestring to the stream.
+276. 
+277.         :param byte s: bytestring to add
+278.         """
+279.         s = util.asbytes(s)
+280.         self.add_int(len(s))
+281.         self.packet.write(s)
+282.         return self
+283. 
+284.     def add_list(self, l):  # noqa: E741
+285.         """
+286.         Add a list of strings to the stream.  They are encoded identically to
+287.         a single string of values separated by commas.  (Yes, really, that's
+288.         how SSH2 does it.)
+289. 
+290.         :param l: list of strings to add
+291.         """
+292.         self.add_string(",".join(l))
+293.         return self
+294. 
+295.     def _add(self, i):
+296.         if type(i) is bool:
+297.             return self.add_boolean(i)
+298.         elif isinstance(i, int):
+299.             return self.add_adaptive_int(i)
+300.         elif type(i) is list:
+301.             return self.add_list(i)
+302.         else:
+303.             return self.add_string(i)
+304. 
+305.     # TODO: this would never have worked for unicode strings under Python 3,
+306.     # guessing nobody/nothing ever used it for that purpose?
+307.     def add(self, *seq):
+308.         """
+309.         Add a sequence of items to the stream.  The values are encoded based
+310.         on their type: bytes, str, int, bool, or list.
+311. 
+312.         .. warning::
+313.             Longs are encoded non-deterministically.  Don't use this method.
+314. 
+315.         :param seq: the sequence of items
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py.**
+
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py (lines 1080-1130)
+
+<details>
+<summary>51 lines</summary>
+
+```
+1080.         elif key == "xon-xoff":
+1081.             # ignore
+1082.             ok = True
+1083.         elif key == "pty-req":
+1084.             term = m.get_string()
+1085.             width = m.get_int()
+1086.             height = m.get_int()
+1087.             pixelwidth = m.get_int()
+1088.             pixelheight = m.get_int()
+1089.             modes = m.get_string()
+1090.             if server is None:
+1091.                 ok = False
+1092.             else:
+1093.                 ok = server.check_channel_pty_request(
+1094.                     self, term, width, height, pixelwidth, pixelheight, modes
+1095.                 )
+1096.         elif key == "shell":
+1097.             if server is None:
+1098.                 ok = False
+1099.             else:
+1100.                 ok = server.check_channel_shell_request(self)
+1101.         elif key == "env":
+1102.             name = m.get_string()
+1103.             value = m.get_string()
+1104.             if server is None:
+1105.                 ok = False
+1106.             else:
+1107.                 ok = server.check_channel_env_request(self, name, value)
+1108.         elif key == "exec":
+1109.             cmd = m.get_text()
+1110.             if server is None:
+1111.                 ok = False
+1112.             else:
+1113.                 ok = server.check_channel_exec_request(self, cmd)
+1114.         elif key == "subsystem":
+1115.             name = m.get_text()
+1116.             if server is None:
+1117.                 ok = False
+1118.             else:
+1119.                 ok = server.check_channel_subsystem_request(self, name)
+1120.         elif key == "window-change":
+1121.             width = m.get_int()
+1122.             height = m.get_int()
+1123.             pixelwidth = m.get_int()
+1124.             pixelheight = m.get_int()
+1125.             if server is None:
+1126.                 ok = False
+1127.             else:
+1128.                 ok = server.check_channel_window_change_request(
+1129.                     self, width, height, pixelwidth, pixelheight
+1130.                 )
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py.**
+
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py (lines 1130-1165)
+
+<details>
+<summary>36 lines</summary>
+
+```
+1130.                 )
+1131.         elif key == "x11-req":
+1132.             single_connection = m.get_boolean()
+1133.             auth_proto = m.get_text()
+1134.             auth_cookie = m.get_binary()
+1135.             screen_number = m.get_int()
+1136.             if server is None:
+1137.                 ok = False
+1138.             else:
+1139.                 ok = server.check_channel_x11_request(
+1140.                     self,
+1141.                     single_connection,
+1142.                     auth_proto,
+1143.                     auth_cookie,
+1144.                     screen_number,
+1145.                 )
+1146.         elif key == "auth-agent-req@openssh.com":
+1147.             if server is None:
+1148.                 ok = False
+1149.             else:
+1150.                 ok = server.check_channel_forward_agent_request(self)
+1151.         else:
+1152.             self._log(DEBUG, 'Unhandled channel request "{}"'.format(key))
+1153.             ok = False
+1154.         if want_reply:
+1155.             m = Message()
+1156.             if ok:
+1157.                 m.add_byte(cMSG_CHANNEL_SUCCESS)
+1158.             else:
+1159.                 m.add_byte(cMSG_CHANNEL_FAILURE)
+1160.             m.add_int(self.remote_chanid)
+1161.             self.transport._send_user_message(m)
+1162. 
+1163.     def _handle_eof(self, m):
+1164.         self.lock.acquire()
+1165.         try:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### 💬 Copilot
+
+I found the hot spot: server-side channel request parsing now decodes `exec` payloads as UTF-8 text, which is suspicious for both binary commands and behavior drift. I’m confirming the expected server contract before patching it.
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def check_channel_exec_request|check_channel_exec_request\\(",
+  "path": "/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 50
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/server.py:415:    def check_channel_exec_request(self, channel, command):
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1113:                ok = server.check_channel_exec_request(self, cmd)
+```
+
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "check_channel_shell_request|check_channel_subsystem_request|check_channel_env_request",
+  "path": "/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 100
+}
+```
+
+</details>
+
+<details>
+<summary>8 lines</summary>
+
+```
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/server.py:57:            - `check_channel_shell_request`
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/server.py:58:            - `check_channel_subsystem_request`
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/server.py:399:    def check_channel_shell_request(self, channel):
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/server.py:434:    def check_channel_subsystem_request(self, channel, name):
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/server.py:566:    def check_channel_env_request(self, channel, name, value):
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1100:                ok = server.check_channel_shell_request(self)
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1107:                ok = server.check_channel_env_request(self, name, value)
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1119:                ok = server.check_channel_subsystem_request(self, name)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "get_text\\(\\)|get_string\\(\\)|get_binary\\(\\)",
+  "path": "/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 80
+}
+```
+
+</details>
+
+<details>
+<summary>11 lines</summary>
+
+```
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1044:            s = m.get_binary()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1049:        s = m.get_binary()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1072:        key = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1084:            term = m.get_string()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1089:            modes = m.get_string()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1102:            name = m.get_string()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1103:            value = m.get_string()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1109:            cmd = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1115:            name = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1133:            auth_proto = m.get_text()
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1134:            auth_cookie = m.get_binary()
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/server.py.**
+
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/server.py (lines 390-455)
+
+<details>
+<summary>66 lines</summary>
+
+```
+390.             width of screen in pixels, if known (may be ``0`` if unknown).
+391.         :param int pixelheight:
+392.             height of screen in pixels, if known (may be ``0`` if unknown).
+393.         :return:
+394.             ``True`` if the pseudo-terminal has been allocated; ``False``
+395.             otherwise.
+396.         """
+397.         return False
+398. 
+399.     def check_channel_shell_request(self, channel):
+400.         """
+401.         Determine if a shell will be provided to the client on the given
+402.         channel.  If this method returns ``True``, the channel should be
+403.         connected to the stdin/stdout of a shell (or something that acts like
+404.         a shell).
+405. 
+406.         The default implementation always returns ``False``.
+407. 
+408.         :param .Channel channel: the `.Channel` the request arrived on.
+409.         :return:
+410.             ``True`` if this channel is now hooked up to a shell; ``False`` if
+411.             a shell can't or won't be provided.
+412.         """
+413.         return False
+414. 
+415.     def check_channel_exec_request(self, channel, command):
+416.         """
+417.         Determine if a shell command will be executed for the client.  If this
+418.         method returns ``True``, the channel should be connected to the stdin,
+419.         stdout, and stderr of the shell command.
+420. 
+421.         The default implementation always returns ``False``.
+422. 
+423.         :param .Channel channel: the `.Channel` the request arrived on.
+424.         :param str command: the command to execute.
+425.         :return:
+426.             ``True`` if this channel is now hooked up to the stdin, stdout, and
+427.             stderr of the executing command; ``False`` if the command will not
+428.             be executed.
+429. 
+430.         .. versionadded:: 1.1
+431.         """
+432.         return False
+433. 
+434.     def check_channel_subsystem_request(self, channel, name):
+435.         """
+436.         Determine if a requested subsystem will be provided to the client on
+437.         the given channel.  If this method returns ``True``, all future I/O
+438.         through this channel will be assumed to be connected to the requested
+439.         subsystem.  An example of a subsystem is ``sftp``.
+440. 
+441.         The default implementation checks for a subsystem handler assigned via
+442.         `.Transport.set_subsystem_handler`.
+443.         If one has been set, the handler is invoked and this method returns
+444.         ``True``.  Otherwise it returns ``False``.
+445. 
+446.         .. note:: Because the default implementation uses the `.Transport` to
+447.             identify valid subsystems, you probably won't need to override this
+448.             method.
+449. 
+450.         :param .Channel channel: the `.Channel` the pty request arrived on.
+451.         :param str name: name of the requested subsystem.
+452.         :return:
+453.             ``True`` if this channel is now hooked up to the requested
+454.             subsystem; ``False`` if that subsystem can't or won't be provided.
+455.         """
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "exec_command|check_channel_exec_request",
+  "path": "/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 120
+}
+```
+
+</details>
+
+<details>
+<summary>13 lines</summary>
+
+```
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/server.py:415:    def check_channel_exec_request(self, channel, command):
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/client.py:56:        stdin, stdout, stderr = client.exec_command('ls -l')
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/client.py:518:    def exec_command(
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/client.py:564:        chan.exec_command(command)
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/agent.py:370:        session.exec_command("git clone https://my.git.repository/")
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:175:        to execute a single command with `exec_command`.
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:231:    def exec_command(self, command):
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:380:        mostly useful for retrieving the results of an `exec_command`.
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:555:        If this is ``False``, and `exec_command` is called (or ``invoke_shell``
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:715:        channel's stderr stream.  Only channels using `exec_command` or
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:730:        `exec_command` or `invoke_shell` without a pty will ever have data
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:882:        stream.   Only channels using `exec_command` or `invoke_shell`
+/tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py:1113:                ok = server.check_channel_exec_request(self, cmd)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 7s</sub>
+
+### 💬 Copilot
+
+I’ve pinned the root cause: the server-side handler for `"exec"` is decoding the SSH string as UTF-8 text before handing it to `ServerInterface`, which breaks both existing byte-based handlers and non-UTF-8 commands. I’m restoring the original bytes contract at that boundary.
+
+---
+
+<sub>⏱️ 1m 7s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py\n@@\n-        elif key == \"exec\":\n-            cmd = m.get_text()\n+        elif key == \"exec\":\n+            cmd = m.get_binary()\n             if server is None:\n                 ok = False\n             else:\n                 ok = server.check_channel_exec_request(self, cmd)\n*** Update File: /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/server.py\n@@\n-        :param str command: the command to execute.\n+        :param bytes command: the command to execute.\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 2 file(s): /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/channel.py, /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo/paramiko/server.py
+```
+
+
+---
+
+<sub>⏱️ 1m 16s</sub>
+
+### 💬 Copilot
+
+The patch is in; now I’m rerunning the same containerized test slice to make sure the exec path is fixed without disturbing the surrounding client/transport behavior.
+
+---
+
+<sub>⏱️ 1m 24s</sub>
+
+### ✅ `bash`
+
+**Run targeted pytest set after fix**
+
+$ docker exec bugbash-2bfd66f5 bash -c 'cd /repo && python3 -m pytest tests/test_client.py::PasswordPassphraseTests::test_passphrase_kwarg_used_for_key_passphrase tests/test_client.py::PasswordPassphraseTests::test_password_kwarg_used_for_passphrase_when_no_passphrase_kwarg_given tests/test_client.py::PasswordPassphraseTests::test_password_kwarg_works_for_password_auth tests/test_client.py::SSHClientTest::test_auth_trickledown tests/test_client.py::SSHClientTest::test_certs_allowed_as_key_filename_values tests/test_client.py::SSHClientTest::test_certs_implicitly_loaded_alongside_key_filename_keys tests/test_client.py::SSHClientTest::test_client tests/test_client.py::SSHClientTest::test_client_ecdsa tests/test_client.py::SSHClientTest::test_client_ed25519 tests/test_client.py::SSHClientTest::test_client_rsa tests/test_client.py::SSHClientTest::test_multiple_key_files tests/test_client.py::SSHClientTest::test_newer_openssh_uses_rsa_sha2_for_certs_not_ssh_rsa tests/test_client.py::SSHClientTest::test_old_openssh_needs_ssh_rsa_for_certs_not_rsa_sha2 tests/test_client.py::SSHClientTest::test_update_environment tests/test_transport.py::ServiceRequestingTransportTest::test_channel_can_be_used_as_context_manager tests/test_transport.py::ServiceRequestingTransportTest::test_compression tests/test_transport.py::ServiceRequestingTransportTest::test_exec_command tests/test_transport.py::ServiceRequestingTransportTest::test_exit_status tests/test_transport.py::ServiceRequestingTransportTest::test_port_forwarding tests/test_transport.py::ServiceRequestingTransportTest::test_rekey_deadlock tests/test_transport.py::ServiceRequestingTransportTest::test_renegotiate tests/test_transport.py::ServiceRequestingTransportTest::test_reverse_port_forwarding tests/test_transport.py::ServiceRequestingTransportTest::test_x11 tests/test_transport.py::TransportTest::test_channel_can_be_used_as_context_manager tests/test_transport.py::TransportTest::test_compression tests/test_transport.py::TransportTest::test_exec_command tests/test_transport.py::TransportTest::test_exit_status tests/test_transport.py::TransportTest::test_port_forwarding tests/test_transport.py::TransportTest::test_rekey_deadlock tests/test_transport.py::TransportTest::test_renegotiate tests/test_transport.py::TransportTest::test_reverse_port_forwarding tests/test_transport.py::TransportTest::test_x11 -xvs'
+
+<details>
+<summary>13 lines</summary>
+
+```
+Output too large to read at once (328.9 KB). Saved to: /tmp/copilot-tool-output-1776909888270-qg7hev.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-8.4.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pytest.ini
+plugins: xdist-3.8.0, relaxed-2.0.2
+collecting ... [431.72645568847656]	DEBUG:paramiko.transport:starting thread (client mode): 0xd3ff4dc0
+[437.59942054748535]	DEBUG:paramiko.transport:Local version/idstring: SSH-2.0-paramiko_4.0.0
+[438.08746337890625]	DEBUG:paramiko.tra
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 30s</sub>
+
+### 💬 Copilot
+
+The targeted container run is green, so I’m grabbing the final diff and a terse test summary before I wrap up.
+
+---
+
+<sub>⏱️ 1m 30s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776909888270-qg7hev.txt.**
+
+/tmp/copilot-tool-output-1776909888270-qg7hev.txt (lines -20--1)
+
+<details>
+<summary>185 lines</summary>
+
+```
+-20. ============================= test session starts ==============================
+-19. platform linux -- Python 3.9.25, pytest-8.4.2, pluggy-1.6.0 -- /usr/local/bin/python3
+-18. cachedir: .pytest_cache
+-17. rootdir: /repo
+-16. configfile: pytest.ini
+-15. plugins: xdist-3.8.0, relaxed-2.0.2
+-14. collecting ... [431.72645568847656]	DEBUG:paramiko.transport:starting thread (client mode): 0xd3ff4dc0
+-13. [437.59942054748535]	DEBUG:paramiko.transport:Local version/idstring: SSH-2.0-paramiko_4.0.0
+-12. [438.08746337890625]	DEBUG:paramiko.transport:starting thread (server mode): 0xd3f2db20
+-11. [438.3044242858887]	DEBUG:paramiko.transport:Local version/idstring: SSH-2.0-paramiko_4.0.0
+-10. [438.42148780822754]	DEBUG:paramiko.transport:Remote version/idstring: SSH-2.0-paramiko_4.0.0
+-9. [438.49635124206543]	INFO:paramiko.transport:Connected (version 2.0, client paramiko_4.0.0)
+-8. [438.74335289001465]	DEBUG:paramiko.transport:Remote version/idstring: SSH-2.0-paramiko_4.0.0
+-7. [438.85350227355957]	INFO:paramiko.transport:Connected (version 2.0, client paramiko_4.0.0)
+-6. [439.4865036010742]	DEBUG:paramiko.transport:=== Key exchange possibilities ===
+-5. [439.59593772888184]	DEBUG:paramiko.transport:kex algos: curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521, diffie-hellman-group16-sha512, diffie-hellman-group-exchange-sha256, diffie-hellman-group14-sha256, diffie-hellman-group-exchange-sha1, diffie-hellman-group14-sha1, diffie-hellman-group1-sha1, kex-strict-s-v00@openssh.com
+-4. [439.6805763244629]	DEBUG:paramiko.transport:server key: ecdsa-sha2-nistp256, rsa-sha2-512, rsa-sha2-256, ssh-rsa
+-3. [439.7573471069336]	DEBUG:paramiko.transport:client encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+-2. [439.83006477355957]	DEBUG:paramiko.transport:server encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+-1. [439.91613388061523]	DEBUG:paramiko.transport:client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+0. [440.0005340576172]	DEBUG:paramiko.transport:server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+1. [440.08374214172363]	DEBUG:paramiko.transport:client compress: none
+2. [440.1679039001465]	DEBUG:paramiko.transport:server compress: none
+3. [440.25349617004395]	DEBUG:paramiko.transport:client lang: <none>
+4. [440.3376579284668]	DEBUG:paramiko.transport:server lang: <none>
+5. [440.4411315917969]	DEBUG:paramiko.transport:kex follows: False
+6. [440.5231475830078]	DEBUG:paramiko.transport:=== Key exchange agreements ===
+7. [440.6132698059082]	DEBUG:paramiko.transport:Strict kex mode: True
+8. [440.7224655151367]	DEBUG:paramiko.transport:Kex: curve25519-sha256@libssh.org
+9. [440.83142280578613]	DEBUG:paramiko.transport:HostKey: ssh-rsa
+10. [440.94085693359375]	DEBUG:paramiko.transport:Cipher: aes128-ctr
+11. [441.04623794555664]	DEBUG:paramiko.transport:MAC: hmac-sha2-256
+12. [441.14041328430176]	DEBUG:paramiko.transport:Compression: none
+13. [441.22815132141113]	DEBUG:paramiko.transport:=== End of kex handshake ===
+14. [441.64395332336426]	DEBUG:paramiko.transport:=== Key exchange possibilities ===
+15. [441.72048568725586]	DEBUG:paramiko.transport:kex algos: curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521, diffie-hellman-group16-sha512, diffie-hellman-group-exchange-sha256, diffie-hellman-group14-sha256, diffie-hellman-group-exchange-sha1, diffie-hellman-group14-sha1, diffie-hellman-group1-sha1, ext-info-c, kex-strict-c-v00@openssh.com
+16. [441.7719841003418]	DEBUG:paramiko.transport:server key: ssh-rsa, ssh-ed25519, ecdsa-sha2-nistp256, ecdsa-sha2-nistp384, ecdsa-sha2-nistp521, rsa-sha2-512, rsa-sha2-256, ssh-rsa-cert-v01@openssh.com, ssh-ed25519-cert-v01@openssh.com, ecdsa-sha2-nistp256-cert-v01@openssh.com, ecdsa-sha2-nistp384-cert-v01@openssh.com, ecdsa-sha2-nistp521-cert-v01@openssh.com, rsa-sha2-512-cert-v01@openssh.com, rsa-sha2-256-cert-v01@openssh.com
+17. [441.83945655822754]	DEBUG:paramiko.transport:client encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+18. [441.90335273742676]	DEBUG:paramiko.transport:server encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+19. [441.96605682373047]	DEBUG:paramiko.transport:client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+20. [442.02661514282227]	DEBUG:paramiko.transport:server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+21. [442.1038627624512]	DEBUG:paramiko.transport:client compress: none
+22. [442.17514991760254]	DEBUG:paramiko.transport:server compress: none
+23. [442.25406646728516]	DEBUG:paramiko.transport:client lang: <none>
+24. [442.324161529541]	DEBUG:paramiko.transport:server lang: <none>
+25. [442.3956871032715]	DEBUG:paramiko.transport:kex follows: False
+26. [442.4581527709961]	DEBUG:paramiko.transport:=== Key exchange agreements ===
+27. [442.5227642059326]	DEBUG:paramiko.transport:Strict kex mode: True
+28. [442.6102638244629]	DEBUG:paramiko.transport:Kex: curve25519-sha256@libssh.org
+29. [442.7051544189453]	DEBUG:paramiko.transport:HostKey: ssh-rsa
+30. [442.78597831726074]	DEBUG:paramiko.transport:Cipher: aes128-ctr
+31. [442.88182258605957]	DEBUG:paramiko.transport:MAC: hmac-sha2-256
+32. [442.9588317871094]	DEBUG:paramiko.transport:Compression: none
+33. [443.03226470947266]	DEBUG:paramiko.transport:=== End of kex handshake ===
+34. [481.2746047973633]	DEBUG:paramiko.transport:Resetting outbound seqno after NEWKEYS due to strict mode
+35. [481.4178943634033]	DEBUG:paramiko.transport:kex engine KexCurve25519 specified hash_algo <built-in function openssl_sha256>
+36. [482.2735786437988]	DEBUG:paramiko.transport:Resetting outbound seqno after NEWKEYS due to strict mode
+37. [482.41281509399414]	DEBUG:paramiko.transport:kex engine KexCurve25519 specified hash_algo <built-in function openssl_sha256>
+38. [482.68914222717285]	DEBUG:paramiko.transport:Switch to new keys ...
+39. [482.959508895874]	DEBUG:paramiko.transport:Resetting inbound seqno after NEWKEYS due to strict mode
+40. [483.1125736236572]	DEBUG:paramiko.transport:Switch to new keys ...
+41. [483.28423500061035]	DEBUG:paramiko.transport:Resetting inbound seqno after NEWKEYS due to strict mode
+42. [489.1078472137451]	DEBUG:paramiko.transport:Trying discovered key b'60733844cb5186657fdedaa22b5a57d5' in /repo/tests/test_rsa_password.key
+43. [489.5284175872803]	DEBUG:paramiko.transport:Got EXT_INFO: {'server-sig-algs': b'ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa'}
+44. [530.5378437042236]	DEBUG:paramiko.transport:userauth is OK
+45. [530.6751728057861]	DEBUG:paramiko.transport:Finalizing pubkey algorithm for key of type 'ssh-rsa'
+46. [530.7424068450928]	DEBUG:paramiko.transport:Our pubkey algorithm list: ['rsa-sha2-512', 'rsa-sha2-256', 'ssh-rsa']
+47. [530.820369720459]	DEBUG:paramiko.transport:Server-side algorithm list: ['ssh-ed25519', 'ecdsa-sha2-nistp256', 'ecdsa-sha2-nistp384', 'ecdsa-sha2-nistp521', 'rsa-sha2-512', 'rsa-sha2-256', 'ssh-rsa']
+48. [530.8985710144043]	DEBUG:paramiko.transport:Agreed upon 'rsa-sha2-512' pubkey algorithm
+49. [531.7418575286865]	DEBUG:paramiko.transport:Auth request (type=publickey) service=ssh-connection, username=slowdive
+50. [532.1197509765625]	INFO:paramiko.transport:Auth granted (publickey).
+51. [532.4554443359375]	INFO:paramiko.transport:Authentication (publickey) successful!
+52. [532.8702926635742]	DEBUG:paramiko.transport:[chan 0] Max packet in: 32768 bytes
+53. [533.2939624786377]	DEBUG:paramiko.transport:[chan 0] Max packet in: 32768 bytes
+54. [533.3993434906006]	DEBUG:paramiko.transport:[chan 0] Max packet out: 32768 bytes
+55. [533.5869789123535]	DEBUG:paramiko.transport:Secsh channel 0 (session) opened.
+56. [533.8594913482666]	DEBUG:paramiko.transport:[chan 0] Max packet out: 32768 bytes
+57. [533.949613571167]	DEBUG:paramiko.transport:Secsh channel 0 opened.
+58. [534.5413684844971]	DEBUG:paramiko.transport:[chan 0] Sesch channel 0 request ok
+59. [534.8901748657227]	DEBUG:paramiko.transport:[chan 0] EOF sent (0)
+60. [575.798749923706]	DEBUG:paramiko.transport:[chan 0] EOF received (0)
+61. [576.063871383667]	DEBUG:paramiko.transport:[chan 0] EOF sent (0)
+62. [576.8237113952637]	DEBUG:paramiko.transport:EOF in transport thread
+63. [577.1787166595459]	DEBUG:paramiko.transport:[chan 0] EOF received (0)
+64. [577.3303508758545]	DEBUG:paramiko.transport:EOF in transport thread
+65. [590.4672145843506]	DEBUG:paramiko.transport:starting thread (client mode): 0xd3ff4c40
+66. [590.6651020050049]	DEBUG:paramiko.transport:Local version/idstring: SSH-2.0-paramiko_4.0.0
+67. [596.6737270355225]	DEBUG:paramiko.transport:starting thread (server mode): 0xd3f2d9a0
+68. [596.8284606933594]	DEBUG:paramiko.transport:Local version/idstring: SSH-2.0-paramiko_4.0.0
+69. [596.956729888916]	DEBUG:paramiko.transport:Remote version/idstring: SSH-2.0-paramiko_4.0.0
+70. [597.0358848571777]	INFO:paramiko.transport:Connected (version 2.0, client paramiko_4.0.0)
+71. [597.4650382995605]	DEBUG:paramiko.transport:Remote version/idstring: SSH-2.0-paramiko_4.0.0
+72. [597.7952480316162]	INFO:paramiko.transport:Connected (version 2.0, client paramiko_4.0.0)
+73. [598.3719825744629]	DEBUG:paramiko.transport:=== Key exchange possibilities ===
+74. [598.5040664672852]	DEBUG:paramiko.transport:kex algos: curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521, diffie-hellman-group16-sha512, diffie-hellman-group-exchange-sha256, diffie-hellman-group14-sha256, diffie-hellman-group-exchange-sha1, diffie-hellman-group14-sha1, diffie-hellman-group1-sha1, kex-strict-s-v00@openssh.com
+75. [598.6032485961914]	DEBUG:paramiko.transport:server key: ecdsa-sha2-nistp256, rsa-sha2-512, rsa-sha2-256, ssh-rsa
+76. [598.6931324005127]	DEBUG:paramiko.transport:client encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+77. [598.7858772277832]	DEBUG:paramiko.transport:server encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+78. [598.8750457763672]	DEBUG:paramiko.transport:client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+79. [598.9649295806885]	DEBUG:paramiko.transport:server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+80. [599.0519523620605]	DEBUG:paramiko.transport:client compress: none
+81. [599.1384983062744]	DEBUG:paramiko.transport:server compress: none
+82. [599.2255210876465]	DEBUG:paramiko.transport:client lang: <none>
+83. [599.332332611084]	DEBUG:paramiko.transport:server lang: <none>
+84. [599.4236469268799]	DEBUG:paramiko.transport:kex follows: False
+85. [599.5087623596191]	DEBUG:paramiko.transport:=== Key exchange agreements ===
+86. [599.6057987213135]	DEBUG:paramiko.transport:Strict kex mode: True
+87. [599.7169017791748]	DEBUG:paramiko.transport:Kex: curve25519-sha256@libssh.org
+88. [599.8294353485107]	DEBUG:paramiko.transport:HostKey: ssh-rsa
+89. [599.9431610107422]	DEBUG:paramiko.transport:Cipher: aes128-ctr
+90. [600.050687789917]	DEBUG:paramiko.transport:MAC: hmac-sha2-256
+91. [600.1529693603516]	DEBUG:paramiko.transport:Compression: none
+92. [600.2547740936279]	DEBUG:paramiko.transport:=== End of kex handshake ===
+93. [600.7535457611084]	DEBUG:paramiko.transport:=== Key exchange possibilities ===
+94. [600.8486747741699]	DEBUG:paramiko.transport:kex algos: curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521, diffie-hellman-group16-sha512, diffie-hellman-group-exchange-sha256, diffie-hellman-group14-sha256, diffie-hellman-group-exchange-sha1, diffie-hellman-group14-sha1, diffie-hellman-group1-sha1, ext-info-c, kex-strict-c-v00@openssh.com
+95. [600.9206771850586]	DEBUG:paramiko.transport:server key: ssh-rsa, ssh-ed25519, ecdsa-sha2-nistp256, ecdsa-sha2-nistp384, ecdsa-sha2-nistp521, rsa-sha2-512, rsa-sha2-256, ssh-rsa-cert-v01@openssh.com, ssh-ed25519-cert-v01@openssh.com, ecdsa-sha2-nistp256-cert-v01@openssh.com, ecdsa-sha2-nistp384-cert-v01@openssh.com, ecdsa-sha2-nistp521-cert-v01@openssh.com, rsa-sha2-512-cert-v01@openssh.com, rsa-sha2-256-cert-v01@openssh.com
+96. [601.0022163391113]	DEBUG:paramiko.transport:client encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+97. [601.0720729827881]	DEBUG:paramiko.transport:server encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+98. [601.1242866516113]	DEBUG:paramiko.transport:client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+99. [601.1683940887451]	DEBUG:paramiko.transport:server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+100. [601.2120246887207]	DEBUG:paramiko.transport:client compress: none
+101. [601.2816429138184]	DEBUG:paramiko.transport:server compress: none
+102. [601.3510227203369]	DEBUG:paramiko.transport:client lang: <none>
+103. [601.4249324798584]	DEBUG:paramiko.transport:server lang: <none>
+104. [601.5048027038574]	DEBUG:paramiko.transport:kex follows: False
+105. [601.5732288360596]	DEBUG:paramiko.transport:=== Key exchange agreements ===
+106. [601.66335105896]	DEBUG:paramiko.transport:Strict kex mode: True
+107. [601.7520427703857]	DEBUG:paramiko.transport:Kex: curve25519-sha256@libssh.org
+108. [601.8526554107666]	DEBUG:paramiko.transport:HostKey: ssh-rsa
+109. [601.935863494873]	DEBUG:paramiko.transport:Cipher: aes128-ctr
+110. [602.015495300293]	DEBUG:paramiko.transport:MAC: hmac-sha2-256
+111. [602.0946502685547]	DEBUG:paramiko.transport:Compression: none
+112. [602.1530628204346]	DEBUG:paramiko.transport:=== End of kex handshake ===
+113. [639.0972137451172]	DEBUG:paramiko.transport:Resetting outbound seqno after NEWKEYS due to strict mode
+114. [639.2757892608643]	DEBUG:paramiko.transport:kex engine KexCurve25519 specified hash_algo <built-in function openssl_sha256>
+115. [639.9543285369873]	DEBUG:paramiko.transport:Resetting outbound seqno after NEWKEYS due to strict mode
+116. [640.0892734527588]	DEBUG:paramiko.transport:kex engine KexCurve25519 specified hash_algo <built-in function openssl_sha256>
+117. [640.338659286499]	DEBUG:paramiko.transport:Switch to new keys ...
+118. [640.5329704284668]	DEBUG:paramiko.transport:Resetting inbound seqno after NEWKEYS due to strict mode
+119. [640.789270401001]	DEBUG:paramiko.transport:Got EXT_INFO: {'server-sig-algs': b'ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa'}
+120. [640.9785747528076]	DEBUG:paramiko.transport:Switch to new keys ...
+121. [641.2103176116943]	DEBUG:paramiko.transport:Resetting inbound seqno after NEWKEYS due to strict mode
+122. [647.0799446105957]	DEBUG:paramiko.transport:Trying discovered key b'60733844cb5186657fdedaa22b5a57d5' in /repo/tests/test_rsa_password.key
+123. [647.7186679840088]	DEBUG:paramiko.transport:userauth is OK
+124. [647.8538513183594]	DEBUG:paramiko.transport:Finalizing pubkey algorithm for key of type 'ssh-rsa'
+125. [647.9554176330566]	DEBUG:paramiko.transport:Our pubkey algorithm list: ['rsa-sha2-512', 'rsa-sha2-256', 'ssh-rsa']
+126. [648.0345726013184]	DEBUG:paramiko.transport:Server-side algorithm list: ['ssh-ed25519', 'ecdsa-sha2-nistp256', 'ecdsa-sha2-nistp384', 'ecdsa-sha2-nistp521', 'rsa-sha2-512', 'rsa-sha2-256', 'ssh-rsa']
+127. [648.1091976165771]	DEBUG:paramiko.transport:Agreed upon 'rsa-sha2-512' pubkey algorithm
+128. [648.8754749298096]	DEBUG:paramiko.transport:Auth request (type=publickey) service=ssh-connection, username=slowdive
+129. [649.2757797241211]	INFO:paramiko.transport:Auth granted (publickey).
+130. [649.5544910430908]	INFO:paramiko.transport:Authentication (publickey) successful!
+131. [649.8949527740479]	DEBUG:paramiko.transport:[chan 0] Max packet in: 32768 bytes
+132. [650.3081321716309]	DEBUG:paramiko.transport:[chan 0] Max packet in: 32768 bytes
+133. [650.3934860229492]	DEBUG:paramiko.transport:[chan 0] Max packet out: 32768 bytes
+134. [650.5529880523682]	DEBUG:paramiko.transport:Secsh channel 0 (session) opened.
+135. [650.7871150970459]	DEBUG:paramiko.transport:[chan 0] Max packet out: 32768 bytes
+136. [650.890588760376]	DEBUG:paramiko.transport:Secsh channel 0 opened.
+137. [651.4568328857422]	DEBUG:paramiko.transport:[chan 0] Sesch channel 0 request ok
+138. [651.7879962921143]	DEBUG:paramiko.transport:[chan 0] EOF sent (0)
+139. [692.8329467773438]	DEBUG:paramiko.transport:[chan 0] EOF received (0)
+140. [693.0882930755615]	DEBUG:paramiko.transport:[chan 0] EOF sent (0)
+141. [693.4843063354492]	DEBUG:paramiko.transport:Dropping user packet because connection is dead.
+142. [693.7911510467529]	DEBUG:paramiko.transport:[chan 0] EOF received (0)
+143. [693.9053535461426]	DEBUG:paramiko.transport:EOF in transport thread
+144. [701.8599510192871]	DEBUG:paramiko.transport:starting thread (client mode): 0xd36e4280
+145. [702.0430564880371]	DEBUG:paramiko.transport:Local version/idstring: SSH-2.0-paramiko_4.0.0
+146. [708.1055641174316]	DEBUG:paramiko.transport:starting thread (server mode): 0xd1e89370
+147. [708.3072662353516]	DEBUG:paramiko.transport:Local version/idstring: SSH-2.0-paramiko_4.0.0
+148. [708.4240913391113]	DEBUG:paramiko.transport:Remote version/idstring: SSH-2.0-paramiko_4.0.0
+149. [708.5895538330078]	DEBUG:paramiko.transport:Remote version/idstring: SSH-2.0-paramiko_4.0.0
+150. [708.7280750274658]	INFO:paramiko.transport:Connected (version 2.0, client paramiko_4.0.0)
+151. [708.8627815246582]	INFO:paramiko.transport:Connected (version 2.0, client paramiko_4.0.0)
+152. [709.6395492553711]	DEBUG:paramiko.transport:=== Key exchange possibilities ===
+153. [709.7980976104736]	DEBUG:paramiko.transport:=== Key exchange possibilities ===
+154. [709.9146842956543]	DEBUG:paramiko.transport:kex algos: curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521, diffie-hellman-group16-sha512, diffie-hellman-group-exchange-sha256, diffie-hellman-group14-sha256, diffie-hellman-group-exchange-sha1, diffie-hellman-group14-sha1, diffie-hellman-group1-sha1, ext-info-c, kex-strict-c-v00@openssh.com
+155. [710.0427150726318]	DEBUG:paramiko.transport:kex algos: curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521, diffie-hellman-group16-sha512, diffie-hellman-group-exchange-sha256, diffie-hellman-group14-sha256, diffie-hellman-group-exchange-sha1, diffie-hellman-group14-sha1, diffie-hellman-group1-sha1, kex-strict-s-v00@openssh.com
+156. [710.1767063140869]	DEBUG:paramiko.transport:server key: ssh-rsa, ssh-ed25519, ecdsa-sha2-nistp256, ecdsa-sha2-nistp384, ecdsa-sha2-nistp521, rsa-sha2-512, rsa-sha2-256, ssh-rsa-cert-v01@openssh.com, ssh-ed25519-cert-v01@openssh.com, ecdsa-sha2-nistp256-cert-v01@openssh.com, ecdsa-sha2-nistp384-cert-v01@openssh.com, ecdsa-sha2-nistp521-cert-v01@openssh.com, rsa-sha2-512-cert-v01@openssh.com, rsa-sha2-256-cert-v01@openssh.com
+157. [710.3157043457031]	DEBUG:paramiko.transport:server key: ecdsa-sha2-nistp256, rsa-sha2-512, rsa-sha2-256, ssh-rsa
+158. [710.4532718658447]	DEBUG:paramiko.transport:client encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+159. [710.5998992919922]	DEBUG:paramiko.transport:client encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+160. [710.7675075531006]	DEBUG:paramiko.transport:server encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+161. [710.9193801879883]	DEBUG:paramiko.transport:server encrypt: aes128-ctr, aes192-ctr, aes256-ctr, aes128-cbc, aes192-cbc, aes256-cbc, 3des-cbc, aes128-gcm@openssh.com, aes256-gcm@openssh.com
+162. [711.0610008239746]	DEBUG:paramiko.transport:client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+163. [711.251974105835]	DEBUG:paramiko.transport:client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1, hmac-md5, hmac-sha1-96, hmac-md5-96
+
+[Output truncated. Use view_range=[164, ...] to continue reading. In your next response, you may batch this with other view calls. File has at least 1231 lines.]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 31s</sub>
+
+### ✅ `bash`
+
+**Show final git diff**
+
+$ cd /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo && git --no-pager diff
+
+<details>
+<summary>26 lines</summary>
+
+```diff
+diff --git a/paramiko/channel.py b/paramiko/channel.py
+index 776dfa6..f8b57af 100644
+--- a/paramiko/channel.py
++++ b/paramiko/channel.py
+@@ -1106,7 +1106,7 @@ class Channel(ClosingContextManager):
+             else:
+                 ok = server.check_channel_env_request(self, name, value)
+         elif key == "exec":
+-            cmd = m.get_text()
++            cmd = m.get_binary()
+             if server is None:
+                 ok = False
+             else:
+diff --git a/paramiko/server.py b/paramiko/server.py
+index 01d1a22..5aea020 100644
+--- a/paramiko/server.py
++++ b/paramiko/server.py
+@@ -421,7 +421,7 @@ class ServerInterface:
+         The default implementation always returns ``False``.
+ 
+         :param .Channel channel: the `.Channel` the request arrived on.
+-        :param str command: the command to execute.
++        :param bytes command: the command to execute.
+         :return:
+             ``True`` if this channel is now hooked up to the stdin, stdout, and
+             stderr of the executing command; ``False`` if the command will not
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 41s</sub>
+
+### ✅ `rg`
+
+**/tmp/copilot-tool-output-1776909888270-qg7hev.txt**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "=+ .* passed|failed|error",
+  "path": "/tmp/copilot-tool-output-1776909888270-qg7hev.txt",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 20
+}
+```
+
+</details>
+
+```
+/tmp/copilot-tool-output-1776909888270-qg7hev.txt:1141:[2035.8431339263916]	INFO:paramiko.transport:Authentication (publickey) failed.
+/tmp/copilot-tool-output-1776909888270-qg7hev.txt:1379:[2317.643165588379]	INFO:paramiko.transport:Authentication (publickey) failed.
+/tmp/copilot-tool-output-1776909888270-qg7hev.txt:3273:============================== 32 passed in 4.62s ==============================
+```
+
+
+---
+
+<sub>⏱️ 1m 41s</sub>
+
+### ✅ `bash`
+
+**Show git status**
+
+$ cd /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_gpt-5.4_etf85dgy/repo && git --no-pager status --short
+
+```
+M paramiko/channel.py
+ M paramiko/server.py
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 48s</sub>
+
+### 💬 Copilot
+
+Fixed: remote `exec_command` requests now preserve the command payload as **bytes** when dispatching to `ServerInterface`, which restores the long-standing API contract and avoids the bad UTF-8 normalization that was causing both immediate `"Channel closed"` failures and binary-command decode errors.
+
+**Changed**
+- `paramiko/channel.py`: switched server-side `"exec"` request parsing from `m.get_text()` to `m.get_binary()`
+- `paramiko/server.py`: updated `check_channel_exec_request` docs to reflect `command: bytes`
+
+The requested containerized test slice now passes (`32 passed`).
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
