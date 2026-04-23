@@ -1106,13 +1106,13 @@ class Channel(ClosingContextManager):
             else:
                 ok = server.check_channel_env_request(self, name, value)
         elif key == "exec":
-            cmd = m.get_text()
+            cmd = m.get_string()
             if server is None:
                 ok = False
             else:
                 ok = server.check_channel_exec_request(self, cmd)
         elif key == "subsystem":
-            name = m.get_text()
+            name = m.get_string()
             if server is None:
                 ok = False
             else:
