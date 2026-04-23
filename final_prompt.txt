@@ -1,0 +1,52 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: paramiko/paramiko
+- Local repo: /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_goldeneye_6ftmt08m/repo  (read & edit files here)
+- Docker container: bugbash-29d5e918  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Remote command execution broken after upgrading to latest version
+
+Hi, I just upgraded paramiko to the latest version and now I'm getting errors whenever I try to run commands on remote hosts.
+
+I have a pretty standard setup — connecting to various Linux servers via SSH and running maintenance commands. This has been working fine for months. After the upgrade, some commands fail immediately with a "Channel closed" error, and others throw some kind of encoding exception that crashes my script entirely.
+
+The weird thing is that connecting and authenticating still works fine. I can even open interactive shells. It's specifically running commands remotely that breaks. My simple commands like `ls` or `date` just fail with the channel closing unexpectedly. And I have one script that sends some binary data as part of a command pipeline, and that one throws a completely different error about encoding — something about UTF-8 codec not being able to handle certain bytes.
+
+I'm running Python 3.9 on Ubuntu. I tried on a different machine with Python 3.11 and same issue. I also tried connecting to different SSH servers (OpenSSH 8.9 and 9.2) and it happens with all of them, so I don't think it's a server-side issue.
+
+My best guess is maybe something changed with how the library handles the data coming back from the SSH protocol? Or maybe a dependency update changed some encoding behavior? I noticed there were some changes around authentication and banners in the changelog — maybe something got accidentally broken in that area that affects the command channel?
+
+This is a blocker for us since our entire deployment pipeline uses paramiko for remote execution. Any help would be really appreciated.
+
+Thanks!
+
+## Setup (if needed)
+```bash
+docker exec bugbash-29d5e918 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_goldeneye_6ftmt08m/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-29d5e918 bash -c "cd /repo && python3 -m pytest tests/test_client.py::PasswordPassphraseTests::test_passphrase_kwarg_used_for_key_passphrase tests/test_client.py::PasswordPassphraseTests::test_password_kwarg_used_for_passphrase_when_no_passphrase_kwarg_given tests/test_client.py::PasswordPassphraseTests::test_password_kwarg_works_for_password_auth tests/test_client.py::SSHClientTest::test_auth_trickledown tests/test_client.py::SSHClientTest::test_certs_allowed_as_key_filename_values tests/test_client.py::SSHClientTest::test_certs_implicitly_loaded_alongside_key_filename_keys tests/test_client.py::SSHClientTest::test_client tests/test_client.py::SSHClientTest::test_client_ecdsa tests/test_client.py::SSHClientTest::test_client_ed25519 tests/test_client.py::SSHClientTest::test_client_rsa tests/test_client.py::SSHClientTest::test_multiple_key_files tests/test_client.py::SSHClientTest::test_newer_openssh_uses_rsa_sha2_for_certs_not_ssh_rsa tests/test_client.py::SSHClientTest::test_old_openssh_needs_ssh_rsa_for_certs_not_rsa_sha2 tests/test_client.py::SSHClientTest::test_update_environment tests/test_transport.py::ServiceRequestingTransportTest::test_channel_can_be_used_as_context_manager tests/test_transport.py::ServiceRequestingTransportTest::test_compression tests/test_transport.py::ServiceRequestingTransportTest::test_exec_command tests/test_transport.py::ServiceRequestingTransportTest::test_exit_status tests/test_transport.py::ServiceRequestingTransportTest::test_port_forwarding tests/test_transport.py::ServiceRequestingTransportTest::test_rekey_deadlock tests/test_transport.py::ServiceRequestingTransportTest::test_renegotiate tests/test_transport.py::ServiceRequestingTransportTest::test_reverse_port_forwarding tests/test_transport.py::ServiceRequestingTransportTest::test_x11 tests/test_transport.py::TransportTest::test_channel_can_be_used_as_context_manager tests/test_transport.py::TransportTest::test_compression tests/test_transport.py::TransportTest::test_exec_command tests/test_transport.py::TransportTest::test_exit_status tests/test_transport.py::TransportTest::test_port_forwarding tests/test_transport.py::TransportTest::test_rekey_deadlock tests/test_transport.py::TransportTest::test_renegotiate tests/test_transport.py::TransportTest::test_reverse_port_forwarding tests/test_transport.py::TransportTest::test_x11 -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_goldeneye_6ftmt08m/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_goldeneye_6ftmt08m/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-29d5e918 bash -c "cd /repo && python3 -m pytest tests/test_client.py::PasswordPassphraseTests::test_passphrase_kwarg_used_for_key_passphrase tests/test_client.py::PasswordPassphraseTests::test_password_kwarg_used_for_passphrase_when_no_passphrase_kwarg_given tests/test_client.py::PasswordPassphraseTests::test_password_kwarg_works_for_password_auth tests/test_client.py::SSHClientTest::test_auth_trickledown tests/test_client.py::SSHClientTest::test_certs_allowed_as_key_filename_values tests/test_client.py::SSHClientTest::test_certs_implicitly_loaded_alongside_key_filename_keys tests/test_client.py::SSHClientTest::test_client tests/test_client.py::SSHClientTest::test_client_ecdsa tests/test_client.py::SSHClientTest::test_client_ed25519 tests/test_client.py::SSHClientTest::test_client_rsa tests/test_client.py::SSHClientTest::test_multiple_key_files tests/test_client.py::SSHClientTest::test_newer_openssh_uses_rsa_sha2_for_certs_not_ssh_rsa tests/test_client.py::SSHClientTest::test_old_openssh_needs_ssh_rsa_for_certs_not_rsa_sha2 tests/test_client.py::SSHClientTest::test_update_environment tests/test_transport.py::ServiceRequestingTransportTest::test_channel_can_be_used_as_context_manager tests/test_transport.py::ServiceRequestingTransportTest::test_compression tests/test_transport.py::ServiceRequestingTransportTest::test_exec_command tests/test_transport.py::ServiceRequestingTransportTest::test_exit_status tests/test_transport.py::ServiceRequestingTransportTest::test_port_forwarding tests/test_transport.py::ServiceRequestingTransportTest::test_rekey_deadlock tests/test_transport.py::ServiceRequestingTransportTest::test_renegotiate tests/test_transport.py::ServiceRequestingTransportTest::test_reverse_port_forwarding tests/test_transport.py::ServiceRequestingTransportTest::test_x11 tests/test_transport.py::TransportTest::test_channel_can_be_used_as_context_manager tests/test_transport.py::TransportTest::test_compression tests/test_transport.py::TransportTest::test_exec_command tests/test_transport.py::TransportTest::test_exit_status tests/test_transport.py::TransportTest::test_port_forwarding tests/test_transport.py::TransportTest::test_rekey_deadlock tests/test_transport.py::TransportTest::test_renegotiate tests/test_transport.py::TransportTest::test_reverse_port_forwarding tests/test_transport.py::TransportTest::test_x11 -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__paramiko__exec-command-normalization__api-contract__0f360d14_goldeneye_6ftmt08m/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
